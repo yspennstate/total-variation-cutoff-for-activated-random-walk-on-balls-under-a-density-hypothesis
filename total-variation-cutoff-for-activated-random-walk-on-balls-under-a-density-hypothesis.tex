@@ -27,8 +27,8 @@ Assume that the stationary mass fraction of symmetric activated random
 walk on wired cubes converges in probability to the critical density
 $\rho$. On a lattice ball of radius $R$ with $N$ sites, we prove total
 variation cutoff at $\rho N$ uniform additions in every dimension.
-In dimension one the conclusion is a theorem of Hoffman, Johnson, Junge
-and Meisel, proved without the hypothesis.
+In dimension one the cutoff, with exponential bounds on both sides, is a
+theorem of Hoffman, Johnson, Junge and Meisel, proved without the hypothesis.
 For fixed $\epsilon>0$, the distance from empty is at least
 $1-\exp(-cN)$ up to $(\rho-\epsilon)N$ additions. After
 $(\rho+\epsilon)N$ additions the distance from every initial state is
@@ -59,9 +59,9 @@ the added particles are likely to cause activity at every site.
 The density conjecture on the line was proved by Hoffman, Johnson and
 Junge~\cite{HJJ}, with a second proof by Forien~\cite{Fo}, and stationary
 densities on intervals are studied further in~\cite{HJJ2,JJM}; see
-\cite{HJJM2} for an overview. The case $d=1$ of the theorem below is
-therefore contained in \cite[Theorem~1.1]{HJJM}, and the new cases are
-$d\ge2$, where the convergence of the stationary density is open.
+\cite{HJJM2} for an overview. For $d=1$ the first two bounds of the theorem below are
+\cite[Theorem~1.1]{HJJM}, proved there without the hypothesis, and the new
+cases of those bounds are $d\ge2$.
 
 Under convergence of the stationary density on cubes, Theorem~1 of
 Shmalo's density paper\footnote{Y.~Shmalo, \emph{Density, aggregate shape
@@ -228,7 +228,7 @@ so vacancy has probability at most $q$. Averaging on cubes and using
 boundedness in~\eqref{eq:cube} gives $p\le \rho\le 1$.
 
 The exact sampling statement above is \cite[Theorem~1]{LL}. The next
-lemma is the street-sweeper argument of
+lemma adapts the street-sweeper argument of
 \cite[Lemma~3.4 and Theorem~1.2]{HJJM}, written with jump counts.
 
 \begin{lemma}\label{Lemma:shift}
@@ -562,9 +562,9 @@ These entities are included in the funding declaration above.
 \section*{Declaration of generative AI and AI-assisted technologies}
 This paper is part of a research project on AI systems working on open problems in mathematics. The author chose the
 project, its goals and its list of problems, from which the mixing question of Levine and Silvestri~\cite{LS} was taken. Results known before this work are
-those of Levine and Silvestri~\cite{LS}, Levine and Liang~\cite{LL}, Bristiel and Salez~\cite{BS}, Hoffman, Johnson, Junge and Meisel~\cite{HJJM}, who proved the case $d=1$ and whose street-sweeper criterion gives the upper bound, and Shmalo's density paper, as cited; the cases $d\ge2$ of the conditional total variation cutoff theorem are new. An OpenAI Codex agent (model gpt-6.3-astra, reasoning effort
+those of Levine and Silvestri~\cite{LS}, Levine and Liang~\cite{LL}, Bristiel and Salez~\cite{BS}, Hoffman, Johnson, Junge and Meisel~\cite{HJJM}, who proved the first two bounds for $d=1$ and whose street-sweeper argument the upper bound adapts, and Shmalo's density paper, as cited; the cases $d\ge2$ of the conditional total variation cutoff theorem are new. An OpenAI Codex agent (model gpt-6.3-astra, reasoning effort
 ultra) wrote the comparison of jump counts in Lemma~\ref{Lemma:shift}, derived the boundary estimates and wrote the manuscript. A second Codex agent (model gpt-6.3-astra, reasoning effort ultra), working independently, studied relaxation on cubes, verified the coupling, and derived the matching lower bound on balls,
-and the two agents checked each other's manuscripts line by line until both accepted the present text. No proof assistant was used.
+and the two agents checked each other's manuscripts line by line until both accepted the mathematical text. No proof assistant was used.
 The human author directed and authorized the release of this paper, stands behind every mathematical claim, citation
 and any remaining error, and assumes full and sole scholarly responsibility.
 
