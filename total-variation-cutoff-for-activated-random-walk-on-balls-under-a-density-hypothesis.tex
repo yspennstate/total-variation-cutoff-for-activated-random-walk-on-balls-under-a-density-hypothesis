@@ -27,6 +27,8 @@ Assume that the stationary mass fraction of symmetric activated random
 walk on wired cubes converges in probability to the critical density
 $\rho$. On a lattice ball of radius $R$ with $N$ sites, we prove total
 variation cutoff at $\rho N$ uniform additions in every dimension.
+In dimension one the conclusion is a theorem of Hoffman, Johnson, Junge
+and Meisel, proved without the hypothesis.
 For fixed $\epsilon>0$, the distance from empty is at least
 $1-\exp(-cN)$ up to $(\rho-\epsilon)N$ additions. After
 $(\rho+\epsilon)N$ additions the distance from every initial state is
@@ -44,21 +46,47 @@ forget its initial state? On a lattice ball, the critical density predicts
 a time measured in additions per site. We study this question of Levine
 and Silvestri~\cite{LS} in total variation, both from the empty state
 and uniformly over the initial configuration.
+Levine and Liang~\cite{LL} showed that the stationary law is sampled
+exactly by stabilizing one active particle at every site
+\cite[Theorem~1]{LL} and bounded the mixing time on balls by
+$(1+o(1))N$ additions; Bristiel and Salez~\cite{BS} studied the
+separation distance. On an interval, Hoffman, Johnson, Junge and
+Meisel~\cite[Theorem~1.1]{HJJM} proved total variation cutoff at the
+critical density times the length, with exponential bounds on both
+sides, for uniform and central driving. Their proof rests on a
+general criterion \cite[Theorem~1.2]{HJJM}: the chain is mixed once
+the added particles are likely to cause activity at every site.
+The density conjecture on the line was proved by Hoffman, Johnson and
+Junge~\cite{HJJ}, with a second proof by Forien~\cite{Fo}, and stationary
+densities on intervals are studied further in~\cite{HJJ2,JJM}; see
+\cite{HJJM2} for an overview. The case $d=1$ of the theorem below is
+therefore contained in \cite[Theorem~1.1]{HJJM}, and the new cases are
+$d\ge2$, where the convergence of the stationary density is open.
 
 Under convergence of the stationary density on cubes, Theorem~1 of
 Shmalo's density paper\footnote{Y.~Shmalo, \emph{Density, aggregate shape
-and relaxation for activated random walk}, December 2026.
+and relaxation for activated random walk}, December 2026,
+\href{https://doi.org/10.5281/zenodo.25160414}{doi:10.5281/zenodo.25160414}.
 We refer to this work throughout as the density paper. Its source
 is listed in the code and data availability statement.}
 gives exponential concentration of stationary and driven mass on sets
 with small boundary fraction. Mass concentration alone cannot give a
 mixing upper bound. Indeed, Theorem~4 there gives a test on high-dimensional
 cubes that distinguishes the laws even after their mass fractions have
-the same limit. Our idea is to compare two jump counts on common
-instructions. One comes from a stationary sample, the other from
-routing one particle per site to the sink without sleep. A strict
-inequality at every site couples the entire driven configuration to
-the stationary one.
+the same limit. We use the criterion of Hoffman, Johnson, Junge and Meisel in the
+form of a comparison of two jump counts on common instructions. One
+comes from a stationary sample, the other from routing one particle
+per site to the sink without sleep. A strict inequality at every site
+couples the entire driven configuration to the stationary one
+(Lemma~\ref{Lemma:shift}). The work is then to derive activity at every
+site of a ball from the density hypothesis.
+
+On cubes the answer depends on the dimension. Under the same density
+input there is total variation cutoff at the critical density times
+$N$ in dimension two, while in dimension three the mixing time has
+order $N$ without cutoff, and in dimensions $d\ge4$ total variation
+cutoff occurs at order $N\log L$, with a constant given by hitting
+probabilities in orthants~\cite{ShmC}.
 
 \subsection{Model and statement}
 
@@ -198,6 +226,10 @@ the final arrival index of the modified run at $x$ must then be zero.
 That index is positive and independent of the original marks at $x$,
 so vacancy has probability at most $q$. Averaging on cubes and using
 boundedness in~\eqref{eq:cube} gives $p\le \rho\le 1$.
+
+The exact sampling statement above is \cite[Theorem~1]{LL}. The next
+lemma is the street-sweeper argument of
+\cite[Lemma~3.4 and Theorem~1.2]{HJJM}, written with jump counts.
 
 \begin{lemma}\label{Lemma:shift}
 Let $b$ count $n$ independent uniform additions in $V$, independent of
@@ -530,8 +562,8 @@ These entities are included in the funding declaration above.
 \section*{Declaration of generative AI and AI-assisted technologies}
 This paper is part of a research project on AI systems working on open problems in mathematics. The author chose the
 project, its goals and its list of problems, from which the mixing question of Levine and Silvestri~\cite{LS} was taken. Results known before this work are
-those of Levine and Silvestri~\cite{LS}, Levine and Liang~\cite{LL}, Bristiel and Salez~\cite{BS} and Shmalo's density paper, as cited; the conditional total variation cutoff theorem with its exponential bounds and its proof are new. An OpenAI Codex agent (model gpt-6.3-astra, reasoning effort
-ultra) developed the comparison of jump counts, derived the boundary estimates and wrote the manuscript. A second Codex agent (model gpt-6.3-astra, reasoning effort ultra), working independently, studied relaxation on cubes, verified the coupling, and derived the matching lower bound on balls,
+those of Levine and Silvestri~\cite{LS}, Levine and Liang~\cite{LL}, Bristiel and Salez~\cite{BS}, Hoffman, Johnson, Junge and Meisel~\cite{HJJM}, who proved the case $d=1$ and whose street-sweeper criterion gives the upper bound, and Shmalo's density paper, as cited; the cases $d\ge2$ of the conditional total variation cutoff theorem are new. An OpenAI Codex agent (model gpt-6.3-astra, reasoning effort
+ultra) wrote the comparison of jump counts in Lemma~\ref{Lemma:shift}, derived the boundary estimates and wrote the manuscript. A second Codex agent (model gpt-6.3-astra, reasoning effort ultra), working independently, studied relaxation on cubes, verified the coupling, and derived the matching lower bound on balls,
 and the two agents checked each other's manuscripts line by line until both accepted the present text. No proof assistant was used.
 The human author directed and authorized the release of this paper, stands behind every mathematical claim, citation
 and any remaining error, and assumes full and sole scholarly responsibility.
@@ -541,6 +573,31 @@ and any remaining error, and assumes full and sole scholarly responsibility.
 \emph{Separation cutoff for activated random walks}, 2022.
 \href{https://arxiv.org/abs/2209.03274}{arXiv:2209.03274}.
 
+\bibitem[Fo]{Fo} N.~Forien,
+\emph{A new proof of superadditivity and of the density conjecture for activated random walks on the line}, 2025.
+\href{https://arxiv.org/abs/2502.02579}{arXiv:2502.02579}.
+
+\bibitem[HJJ1]{HJJ} C.~Hoffman, T.~Johnson and M.~Junge,
+\emph{The density conjecture for activated random walk}, 2024.
+\href{https://arxiv.org/abs/2406.01731}{arXiv:2406.01731}.
+
+\bibitem[HJJ2]{HJJ2} C.~Hoffman, T.~Johnson and M.~Junge,
+\emph{The hockey-stick conjecture for activated random walk},
+Proc. Amer. Math. Soc. \textbf{154} (2026), 3553--3566.
+\href{https://arxiv.org/abs/2411.02541}{arXiv:2411.02541}.
+
+\bibitem[HJJM1]{HJJM} C.~Hoffman, T.~Johnson, M.~Junge and J.~Meisel,
+\emph{Cutoff for activated random walk}, 2025.
+\href{https://arxiv.org/abs/2501.17938}{arXiv:2501.17938}.
+
+\bibitem[HJJM2]{HJJM2} C.~Hoffman, T.~Johnson, M.~Junge and J.~Meisel,
+\emph{Activated random walk exhibits self-organized criticality}, 2026.
+\href{https://arxiv.org/abs/2605.00207}{arXiv:2605.00207}.
+
+\bibitem[JJM]{JJM} T.~Johnson, M.~Junge and J.~Meisel,
+\emph{Stationary activated random walk: regularity, heavy tails, and remixing}, 2026.
+\href{https://arxiv.org/abs/2609.31843}{arXiv:2609.31843}.
+
 \bibitem[LL]{LL} L.~Levine and F.~Liang,
 \emph{Exact sampling and fast mixing of activated random walk}, 2021.
 \href{https://arxiv.org/abs/2110.14008}{arXiv:2110.14008}.
@@ -549,6 +606,10 @@ and any remaining error, and assumes full and sole scholarly responsibility.
 \emph{Universality conjectures for activated random walk},
 Probability Surveys 21 (2024), 1--27.
 \url{https://doi.org/10.1214/24-PS25}.
+
+\bibitem[Shm]{ShmC} Y.~Shmalo,
+\emph{Mixing of activated random walk on wired cubes}, 2026.
+\href{https://doi.org/10.5281/zenodo.25157904}{doi:10.5281/zenodo.25157904}.
 
 \bibitem[MB1]{MathBrainRepo} Y.~Shmalo, \emph{Math Brain: public snapshot, code and tests}, 2026.
 \url{https://github.com/yspennstate/math-brain-public}
