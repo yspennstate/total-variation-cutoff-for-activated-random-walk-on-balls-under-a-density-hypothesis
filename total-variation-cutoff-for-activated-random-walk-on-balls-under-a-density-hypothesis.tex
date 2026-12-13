@@ -1,0 +1,560 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\PassOptionsToPackage{hyphens}{url}
+\usepackage[hidelinks]{hyperref}
+\IfFileExists{cleveref.sty}{\usepackage[capitalise,nameinlink]{cleveref}}{}
+\def\refkind#1:#2\endkind{#1}
+\providecommand{\cref}[1]{\hyperref[#1]{\refkind#1\endkind~\ref*{#1}}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\title{Total variation cutoff for activated random walk on balls under a density hypothesis}
+\author{Yitzchak Shmalo\thanks{Einstein Institute of Mathematics and the Rachel and Selim Benin School of Computer
+Science and Engineering, The Hebrew University of Jerusalem, Jerusalem, Israel. Research done in partnership with Axia
+(BRAG Research Partnership).}}
+\date{December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Assume that the stationary mass fraction of symmetric activated random
+walk on wired cubes converges in probability to the critical density
+$\rho$. On a lattice ball of radius $R$ with $N$ sites, we prove total
+variation cutoff at $\rho N$ uniform additions in every dimension.
+For fixed $\epsilon>0$, the distance from empty is at least
+$1-\exp(-cN)$ up to $(\rho-\epsilon)N$ additions. After
+$(\rho+\epsilon)N$ additions the distance from every initial state is
+at most $\exp(-cR)$. At each fixed number of additions per site above
+$\rho$, the distance from empty is also bounded below by $\exp(-CR)$.
+\end{abstract}
+
+\noindent\textit{2020 Mathematics Subject Classification.} Primary 60K35, Secondary 60J10, 60G50.
+
+\noindent\textit{Keywords.} Activated random walk, total variation cutoff, stationary density, Green function.
+
+\section{Introduction}
+How many additions does a driven system of activated random walkers need to
+forget its initial state? On a lattice ball, the critical density predicts
+a time measured in additions per site. We study this question of Levine
+and Silvestri~\cite{LS} in total variation, both from the empty state
+and uniformly over the initial configuration.
+
+Under convergence of the stationary density on cubes, Theorem~1 of
+Shmalo's density paper\footnote{Y.~Shmalo, \emph{Density, aggregate shape
+and relaxation for activated random walk}, December 2026.
+We refer to this work throughout as the density paper. Its source
+is listed in the code and data availability statement.}
+gives exponential concentration of stationary and driven mass on sets
+with small boundary fraction. Mass concentration alone cannot give a
+mixing upper bound. Indeed, Theorem~4 there gives a test on high-dimensional
+cubes that distinguishes the laws even after their mass fractions have
+the same limit. Our idea is to compare two jump counts on common
+instructions. One comes from a stationary sample, the other from
+routing one particle per site to the sink without sleep. A strict
+inequality at every site couples the entire driven configuration to
+the stationary one.
+
+\subsection{Model and statement}
+
+Fix $d\ge 1$ and a sleep rate $0<\lambda<\infty$. Active particles on
+$\mathbb Z^d$ jump at rate one to a uniformly chosen nearest neighbour.
+A lone active particle falls asleep at rate $\lambda$. An arrival wakes
+a sleeper immediately. Write $\rho$ for the infimum of densities at
+which independent homogeneous Poisson input, all active, gives positive
+probability of infinitely many visits to the origin on the infinite lattice.
+
+On a finite set $U$ a jump out of $U$ kills the particle. A stable state
+has only sleepers, at most one per site. The driven chain adds one active
+particle at an independent uniform site and runs until stable at each
+step. Denote its stationary law by $\pi_U$ and the mass of a sample by
+$S_U$. Our sole asymptotic hypothesis is that for $C_L=\{1,\ldots,L\}^d$,
+\begin{equation*}\tag{C}\label{eq:cube}
+ S_{C_L}/L^d\xrightarrow{\mathbb P}\rho .
+\end{equation*}
+Take $V=\{x\in\mathbb Z^d: |x|<R\}$, where $|\cdot|$ is Euclidean norm,
+or use the closed ball with $|x|\le R$. Set $N=|V|$, $\pi=\pi_V$, and
+write $K$ for the transition matrix of the driven chain on $V$. Put
+\[
+ D_\eta(n)=\|K^n(\eta,\cdot)-\pi\|_{\mathrm{TV}},
+ \qquad D_*(n)=\max_\eta D_\eta(n),
+\]
+where total variation is the supremum of the absolute probability
+difference over events, and the maximum ranges over stable states.
+
+\begin{theorem}\label{Theorem:main}
+Assume~\eqref{eq:cube}. For every $\epsilon>0$ there is $c>0$ such that,
+for all large $R$ and all nonnegative integers $n$ in the indicated ranges,
+\begin{align}
+ D_\varnothing(n)&\ge 1-e^{-cN} &&\text{if } n\le(\rho-\epsilon)N,
+ \label{eq:early}\\
+ D_*(n)&\le e^{-cR} &&\text{if } n\ge(\rho+\epsilon)N.
+ \label{eq:late}
+\end{align}
+For every fixed $M>0$ there is $C_M<\infty$ such that for all large $R$,
+even without~\eqref{eq:cube},
+\begin{equation}\label{eq:reverse}
+ D_\varnothing(n)\ge e^{-C_M R}\qquad (0\le n\le MN).
+\end{equation}
+\end{theorem}
+
+In particular there is total variation cutoff at $\rho N$ from empty
+and in the worst case. For either distance the first time it falls
+below any fixed level in $(0,1)$, divided by $N$, tends to $\rho$.
+We verify $\rho>0$ under~\eqref{eq:cube} below. At $n=\lfloor tN\rfloor$
+with fixed $t>\rho$ both distances are $\exp(-\Theta(R))$.
+For background on exact sampling and mixing see Levine and
+Liang~\cite{LL}. Bristiel and Salez~\cite{BS} study the distinct
+question of separation cutoff.
+
+We use the stationary part of Theorem~1 of the density paper in the
+following form. Under~\eqref{eq:cube}, for each $\delta>0$ there is
+$c_\delta>0$ such that for every sufficiently large lattice ball or cube $U$,
+\begin{equation}\label{eq:mass}
+ \mathbb P\big\{\lvert S_U/|U|-\rho\rvert>\delta\big\}\le e^{-c_\delta |U|}.
+\end{equation}
+The required fraction of vertices with a neighbour outside tends to zero.
+For a ball this follows by enclosing the unit cubes centred at those
+vertices in a spherical shell of bounded width, and for a cube it follows
+by counting the faces. Testing for mass at most $n$, certain from empty,
+and applying~\eqref{eq:mass} with $\delta=\epsilon/2$ gives~\eqref{eq:early}.
+
+\section{Coupling by shifting the jump instructions}
+
+We give details of the finite dynamics to specify exactly which
+instructions can be reused. We use the jump representation of
+Section~2.1 of the density paper. Put $p=\lambda/(1+\lambda)$ and $q=1-p$.
+Use independent stacks at the sites, with each instruction independently
+a sleep attempt with probability $p$ and otherwise a uniform jump.
+An attempt in the presence of another particle is consumed without
+effect. Updating a site with an active particle is called legal.
+The stacks realize the stabilization law of the rate process, since
+ineffective attempts can be inserted when there is company, and the
+legal order does not affect the result as detailed below.
+
+In each stack keep the jump arrows in order. Mark arrow $i$ at $x$
+by $\xi_x(i)=1$ if at least one sleep instruction precedes it since
+the previous arrow or the beginning of the stack, and by zero otherwise.
+The marks are independent Bernoulli variables of mean $p$, independent of
+all arrows. Set $\xi_x(0)=0$. At a site with no initial sleeper the
+response to $j$ active arrivals, including initial active particles, is
+\[
+ f_x(j)=j-\xi_x(j)
+\]
+departures upon local stabilization. When $j>0$, at least $j-1$
+departures are necessary. A sleep before those departures is ineffective
+or reversed by a later arrival, and the gap before arrow $j$ decides
+whether one particle remains. At a site with an initial sleeper the
+response is zero for $j=0$ and $f_x(j+1)$ for $j>0$.
+
+Both responses are nondecreasing. Write $A(w)$ for the vector of
+arrivals inside the domain along the first $w(x)$ arrows at each $x$.
+For all-active input $b$ the jump counts are the least nonnegative
+integer solution of
+\begin{equation}\label{eq:response}
+ w=f(b+A(w)),
+\end{equation}
+with coordinatewise evaluation. With initial sleepers use their
+modified responses. In fact, each partial legal run is bounded
+coordinatewise by every supersolution. Here a supersolution means a vector at least as large as its response.
+For the induction, if current counts are bounded by a supersolution,
+so are current arrivals by the corresponding total inputs. The next
+departure at any site cannot take its count above its response to
+arrivals so far.
+Routing all particles to exit without sleep, including any initial
+sleepers as active, supplies a finite supersolution almost surely by
+absorption. The gaps between arrows are finite, so a legal run continued
+until stable terminates. Its counts solve the equations and its
+terminal bits follow by conservation. This also proves order independence.
+
+Additions can be advanced to time zero. Moving an arrival before a legal
+instruction preserves legality and gives the same local state after the
+two operations. In particular a singleton sleep followed by a wake
+becomes an ineffective attempt. This proves batching of successive
+additions, and also replay in any subdomain by advancing the realized
+imports and killing exports. Unused ordinary instructions after a legal
+stabilization are fresh by sequential exposure.
+
+For any deterministic $b\ge 0$, stabilization of $\mathbf 1+b$, where
+$\mathbf 1$ is one active at every site, gives the same law as stabilization
+of $\mathbf 1$. Route the excess to exit first, legally since each
+moving particle has company, leaving fresh stacks. By batching, this
+common law is invariant under addition at each fixed site. It is the
+unique stationary law, since from every stable configuration there is
+positive probability to reach empty by adding once at every site and
+forcing jumps to exit without sleep.
+
+For completeness, suppress all sleep marks at one site $x$ in the
+experiment from $\mathbf 1$, as in the suppression argument in
+Section~5.1 of the density paper. If $x$ originally ends empty, the
+old solution still solves the modified equations. Since the response
+has increased weakly, the least solutions agree. The original mark at
+the final arrival index of the modified run at $x$ must then be zero.
+That index is positive and independent of the original marks at $x$,
+so vacancy has probability at most $q$. Averaging on cubes and using
+boundedness in~\eqref{eq:cube} gives $p\le \rho\le 1$.
+
+\begin{lemma}\label{Lemma:shift}
+Let $b$ count $n$ independent uniform additions in $V$, independent of
+the stacks. Write $u,s$ for the jump counts and final bits from
+$\mathbf 1+b$. On the same arrows, let $v$ count jumps in routing
+$\mathbf 1$ to exit ignoring all sleep instructions. Then
+\[
+ D_*(n)\le 2\mathbb P\{\text{some }x\in V\text{ has }u(x)\le v(x)\}.
+\]
+\end{lemma}
+\begin{proof}
+We have $v=\mathbf 1+A(v)$. Shift the stacks past these arrows, taking
+\[
+ A^v(w)=A(v+w)-A(v),\qquad \xi^v_x(j)=\xi_x(v(x)+j)\quad(j\ge 1),
+ \qquad \xi^v_x(0)=0 .
+\]
+The shifted arrows and marks are fresh conditional on the no-sleep
+routing transcript, since this routing consults only the arrows through
+$v$. Let $r$ be the jump counts for $b$ on the shifted stacks.
+
+At $v+r$ the original input to the response at $x$ is $v(x)+j$ with
+$j=b(x)+A^v(r)(x)$. If $j>0$ its response equals $v(x)+r(x)$.
+If $j=0$ it is at most $v(x)=v(x)+r(x)$. Hence $v+r$ is a
+supersolution and $u\le v+r$. On the event $u>v$ at every site, all
+original input indices at $u$ are strictly above the shift. Subtracting
+$v$ in~\eqref{eq:response} then gives a shifted solution $u-v$.
+Minimality gives $r=u-v$ and
+\[
+ b+A^v(r)-r=\mathbf 1+b+A(u)-u=s.
+\]
+Thus, writing $e$ for the failure probability, $D_\varnothing(n)\le e$.
+On success, $b$ on the shifted stacks causes a jump at every site.
+
+Now compare input $b$ with initial sleepers $\eta$ to all-active
+input $b+\eta$ on the shifted stacks. At each site the sleeper response
+lies between the response without the sleeper and that with an extra
+active particle. The least jump counts are therefore ordered by the
+supersolution property. If $b$ alone causes jumps everywhere, then
+every site in the sleeper experiment receives positive active input.
+There the sleeper and extra-active responses coincide, so the sleeper
+solution is also a solution for $b+\eta$. Minimality and the ordering
+give equality, including the final bits. By batching, the law for
+$b+\eta$ is obtained by applying the additions prescribed by $\eta$
+to $K^n(\varnothing,\cdot)$. These additions preserve $\pi$ and
+contract total variation. Hence $D_\eta(n)\le e+D_\varnothing(n)\le 2e$.
+\end{proof}
+
+\section{Occupation estimates up to the boundary}
+
+Let $P$ be the killed simple random walk matrix on $V$, $G=(I-P)^{-1}$,
+$h=G\mathbf 1$ and $g_x=G(x,x)$. Thus $h(x)$ is the expected number
+of steps to exit from $x$, counting the exit step. Constants $C,c>0$
+may change between uses and may depend on $d,\lambda$ and on fixed
+tolerances. Write $a_x=1+R-|x|$. The role of the ball is to give
+bounds relative to $h(x)$ even at the outermost sites.
+
+\begin{lemma}\label{Lemma:geometry}
+For all large $R$ and all $x\in V$,
+\begin{equation}\label{eq:geom}
+ cR a_x\le h(x)\le (R+1)^2-|x|^2,\qquad g_x\le C a_x .
+\end{equation}
+For the killed continuous-time kernel $H_t=\exp(t(P-I))$,
+\begin{equation}\label{eq:short}
+ \int_0^T H_t\mathbf 1(x)\,dt\le C a_x\sqrt T\qquad(T>0).
+\end{equation}
+\end{lemma}
+\begin{proof}
+Stop the discrete walk $X$ at its exit step $\tau$. The martingale
+$|X_j|^2-j$, stopped first at $\tau\wedge m$ and then letting
+$m\to\infty$, gives $h(x)=\mathbb E_x |X_\tau|^2-|x|^2$ since the
+stopped position has norm at most $R+1$. The lower bound
+$R^2-|x|^2$ suffices when $R-|x|\ge 1$. Otherwise a first step
+towards zero along a largest absolute coordinate decreases the squared
+norm by at least $cR$ and has probability $1/(2d)$. Apply the lower
+bound from the new point.
+
+Extend $F=G(\cdot,x)$ by zero to the lattice. A path going out along
+a coordinate of largest absolute value reaches the exterior in at most $C a_x$
+steps, since the norm increases by at least $1/\sqrt d$ per step.
+At zero any coordinate will do. Telescoping along the path and using
+Cauchy--Schwarz gives
+\[
+ g_x^2\le C a_x\sum_{\{y,z\}:|y-z|=1}(F(y)-F(z))^2
+       = C a_x\, 2d\langle F,(I-P)F\rangle
+       = C a_x\, 2d g_x ,
+\]
+where edges are unordered and the inner product is the sum on $V$.
+
+For~\eqref{eq:short} project the displacement of the free rate-one
+walk from $x$ onto the outward unit vector $x/|x|$, using any unit
+vector at zero. Call the resulting process $Y$. Survival to time $t$
+implies $\sup_{r\le t}Y_r<a_x$. For $L=\sqrt t\ge a_x$ let $\sigma$
+be the first exit of $Y$ from $(-L,a_x)$. The martingales $Y_r$ and
+$Y_r^2-r/d$ give
+\[
+ \mathbb E(\sigma\wedge m)/d=\mathbb E Y_{\sigma\wedge m}^2
+ \le (L+1)(a_x+1).
+\]
+Indeed the stopped variable is centred in $[-L-1,a_x+1]$, so the
+bound follows by taking expectations of the product of its distances
+to the endpoints. Passing to the limit gives finite mean exit time
+and $\mathbb E Y_\sigma=0$. Thus the probability of a lower exit
+is at most $(a_x+1)/L$. Adding $\mathbb P(\sigma>t)$ and using the mean
+bound yields $H_t\mathbf 1(x)\le C a_x/\sqrt t$. This also holds for
+$0<t<a_x^2$ by the trivial bound. Integration gives~\eqref{eq:short}.
+\end{proof}
+
+\begin{lemma}\label{Lemma:walks}
+Use the coupling in \cref{Lemma:shift} with $t=n/N$ bounded above
+by a fixed constant. For each fixed $\delta>0$, except with probability
+at most $e^{-c_\delta R}$ for large $R$, one has simultaneously on $V$
+\begin{equation}\label{eq:margin}
+ u-v\ge (t-3\delta)h-Gs.
+\end{equation}
+\end{lemma}
+\begin{proof}
+We use the full and unused walk paths as in Sections~3.2 and 5.3 of
+the density paper. For a sum $Z$ of local times at $x$ of independent
+walks run to exit, let $m=\mathbb E Z$. The starting sites may be
+independent random variables. Each summand $Y$ vanishes unless the
+walk hits $x$, in which case it is geometric on the positive integers
+with mean $g_x$, counting the first visit. Thus for integers $k\ge 1$,
+\[
+ \mathbb E Y^k \le k!\, g_x^{k-1}\mathbb E Y .
+\]
+Indeed $Y^k$ is bounded by the rising factorial of order $k$, whose
+conditional mean given a hit is $k!\,g_x^k$ by the geometric series.
+Expanding the exponential for each summand and using
+$\log(1+r)\le r$ gives
+\[
+ \log\mathbb E \exp\big(\theta(Z-m)/g_x\big)
+ \le 2\theta^2m/g_x\qquad (|\theta|\le 1/2).
+\]
+For $m\le C_0 h(x)$ the exponential Markov inequality with either
+sign of a sufficiently small fixed $\theta$ bounds the probability
+of deviation by more than $\delta h(x)$ by
+$2\exp(-c_\delta h(x)/g_x)$, with dependence on $C_0$ understood.
+
+The no-sleep counts $v$ have the law of occupations by independent
+walks started one per site. By symmetry of $G$ their mean is $h$.
+For the marginal law of $(u,s)$ assign each initial particle an
+independent full walk to exit. Reveal its steps only when that label
+jumps, using a rule to choose the moving label that does not inspect
+future steps. This gives the same jump law as the stacks. Let $Z_0$
+count occupations of the full paths and $Z_1$ occupations of the unused
+tails of the surviving particles, starting at their terminal positions.
+Each occupation counts a position before a step. With $\mathcal H$ the
+observed history through stabilization,
+\[
+ u=Z_0-Z_1,\qquad
+ \mathbb E Z_0=(1+t)h,\qquad
+ \mathbb E(Z_1\mid\mathcal H)=Gs\le h .
+\]
+The first mean averages over the $n$ uniform starts. For the second,
+conditional on $\mathcal H$, the unused tails are independent walks
+by sequential exposure. Apply the deviation bound to $v$, to $Z_0$
+and conditionally to $Z_1$. This gives estimates on $v$ and on
+$u-(1+t)h+Gs$ in their respective marginal laws, so they hold by a
+union bound in the common-stack coupling. Since $h(x)/g_x\ge cR$ by
+\cref{Lemma:geometry} and $N=O(R^d)$, another union bound over $x$
+gives~\eqref{eq:margin}.
+\end{proof}
+
+\section{The potential of a stationary sample}
+
+\begin{lemma}\label{Lemma:potential}
+Under~\eqref{eq:cube}, if $s$ has law $\pi$, then for each fixed
+$\delta>0$ and all large $R$,
+\[
+ \mathbb P\big\{Gs(x)>(\rho+\delta)h(x)
+                   \text{ for some }x\in V\big\}\le e^{-c_\delta N}.
+\]
+\end{lemma}
+\begin{proof}
+Fix small $\beta,\zeta>0$. Tile the lattice by cubes of side
+$\ell=\lfloor\beta R\rfloor$. We first show that, except with
+probability at most $e^{-c_{\beta,\zeta} N}$, every full tile
+$B\subset V$ satisfies
+\begin{equation}\label{eq:tile}
+ \sum_{y\in B}s(y)\le(\rho+\zeta)|B|.
+\end{equation}
+Sample $s$ from one active per site. Total jumps are bounded in law
+by the sum of $N$ independent full walk lifetimes. Since $\max h\le CR^2$,
+the Markov property on successive intervals of $\lceil 2CR^2\rceil$
+steps gives a survival factor at most $1/2$ per interval. The lifetimes
+therefore have uniformly bounded exponential moments at parameter
+$c/R^2$. Total jumps are at most $C'NR^2$ except with probability
+$e^{-cN}$ for sufficiently large $C'$.
+
+On this event the number of possible vectors of incoming counts on
+the inner boundary of a fixed tile $B$ is at most
+$(1+C'NR^2)^{O(\ell^{d-1})}=\exp(o(N))$. For each deterministic vector
+stabilize one active per site in $B$ plus those incoming particles,
+killing exports. The law is $\pi_B$, so~\eqref{eq:mass} applies with
+tolerance $\zeta$. Replay includes the actual outcome among these
+trials. We sum the probabilities for fixed vectors without conditioning
+on the realized arrivals. Since $|B|\ge c_\beta N$ and there are at most
+$C_\beta$ full tiles, this proves~\eqref{eq:tile} with the stated error.
+
+Choose $T=\alpha^2 R^2$ with fixed $0<\alpha<1$. The Green integral gives
+\begin{equation}\label{eq:split}
+ Gs=\int_0^T H_t s\,dt +G H_T s .
+\end{equation}
+The first term is at most $C\alpha h$ by \cref{Lemma:geometry} since
+$s\le\mathbf 1$. For the second, extend $s$ by zero. Then $H_T s$ is
+bounded above by convolution with the free rate-one kernel $k_T$.
+For $T\ge 1$ and any unit coordinate vector $e_i$,
+\[
+ \sup_y k_T(y)\le C T^{-d/2},\qquad
+ \sup_y |k_T(y+e_i)-k_T(y)|\le C T^{-(d+1)/2}.
+\]
+Indeed the Fourier multiplier
+$\exp[-(T/d)\sum_i(1-\cos\theta_i)]$ is bounded by
+$\exp(-cT|\theta|^2)$ on $[-\pi,\pi]^d$, and the difference brings
+a factor at most $|\theta|$ in the inversion integral.
+
+Points of $V$ in partial tiles lie in a boundary shell of width
+at most $\sqrt d\,\ell$, so there are at most $C\beta R^d$ of them
+for large $R$. On each full tile replace $k_T(x-\cdot)$ by its
+minimum. The error summed over full tiles is at most
+$C N\ell T^{-(d+1)/2}$. The minima contribute at most $\rho+\zeta$
+by~\eqref{eq:tile} and the unit sum of the free kernel. Including the
+partial tiles gives, uniformly in $x$,
+\[
+ H_Ts(x)\le \rho+\zeta+C\beta(\alpha^{-d}+\alpha^{-d-1}).
+\]
+Use positivity of $G$ in~\eqref{eq:split} and $G\mathbf 1=h$.
+Choosing first $\alpha$, then $\zeta$, then $\beta$ sufficiently small
+gives the result.
+\end{proof}
+
+\begin{proof}[Proof of the upper bound in \cref{Theorem:main}]
+Take $n=\lceil(\rho+\epsilon)N\rceil$ and $0<\delta<\epsilon/4$.
+The bits $s$ in \cref{Lemma:shift} have law $\pi$. Applying
+\cref{Lemma:walks} and \cref{Lemma:potential}, except with probability
+at most $e^{-cR}$ we have
+\[
+ u-v\ge (\epsilon-4\delta)h>0
+\]
+at every site. The coupling gives~\eqref{eq:late} after decreasing
+$c$. Contraction of total variation gives the bound at all later times.
+\end{proof}
+
+\section{A boundary observable}
+
+\begin{proof}[Proof of \eqref{eq:reverse}]
+Take $x$ to be the point on the positive first coordinate axis in $V$
+furthest from the origin. For a walk started at $y$ let $J(y)$ be the
+probability to hit $x$ before exit, allowing a hit at time zero.
+The strong Markov property and symmetry give
+\[
+ J(y)=G(y,x)/g_x,\qquad A_x=\sum_{y\in V} J(y)=h(x)/g_x .
+\]
+Since $R-|x|\le 1$ and $g_x\ge 1$, \eqref{eq:geom} yields $A_x\le CR$.
+For $d\ge 2$ this gives $A_x/N\to 0$. For $d=1$ number the interval
+from $1$ to $N$, so $x=N$. The hitting equation with boundary values
+zero at $0$ and one at $N$ gives $J(i)=i/N$, hence $A_x=(N+1)/2$.
+In all dimensions $A_x/N\le 2/3$ for large $R$.
+
+Use the single-target product of Section~7.2 of the density paper.
+Give an active particle at $y$ weight $l(y)=1-J(y)$, setting $l=1$
+at the sink. Give a sleeper weight
+$w(y)=(l(y)-q\bar l(y))/p$, where $\bar l$ is the one-step average
+including killing. Off $x$ harmonicity gives $w=l$, while $l(x)=0$.
+Thus $lw=l^2$, so waking preserves the product of all weights.
+A singleton update preserves its conditional expectation because
+$p w+q\bar l=l$. With company this follows from $l\bar l=l^2$.
+The absolute product is at most $B=\max(1,q/p)$, since only a sleeper
+at $x$ can have weight of absolute value above one.
+
+Stopping this bounded martingale at stabilization shows that the
+product $F$ on stable states satisfies $KF=(1-A_x/N)F$, by averaging
+the added particle's weight. Consequently $\pi F=0$ and the mean
+from empty after $n$ steps is $(1-A_x/N)^n$. For $n\le MN$ we get
+\[
+ D_\varnothing(n)\ge\frac{(1-A_x/N)^n}{2B}
+ \ge\frac{\exp(-3M A_x)}{2B}\ge e^{-C_M R},
+\]
+using $\log(1-z)\ge -3z$ on $[0,2/3]$. This completes the proof of
+\cref{Theorem:main}.
+\end{proof}
+
+\section*{Open problems}
+\begin{enumerate}
+\item What is the width of the total variation cutoff window?
+The tile estimate uses a fixed tolerance, and the choice of tile
+size depends on it. A shrinking tolerance would require quantitative
+control of this dependence.
+\item Does $-R^{-1}\log D_\varnothing(\lfloor tN\rfloor)$ converge for
+fixed $t>\rho$? The single-site test and the simultaneous comparison
+of jump counts give different constants in the exponent.
+\item Which other domains have cutoff at $\rho$ additions per site?
+The proof needs relative control of the short-time occupation and a
+large ratio $h(x)/g_x$ uniformly in $x$. These estimates can fail
+near corners.
+\item What is the total variation mixing scale on the three-dimensional
+cube? At a corner the mean exit time stays bounded, so the present
+comparison cannot force a strict inequality there with high probability
+on the scale of a fixed number of additions per site.
+\item For a spatially inhomogeneous drive, which profiles give the
+same mixing time as the uniform drive? In the walk comparison the
+mean contribution of the added particles would be their Green
+potential. The mass test does not detect regions where that potential
+is small.
+\end{enumerate}
+
+\section*{Code and data availability}
+{\raggedright No computer code is used in the proofs. The source files and the compiled paper are at
+\url{https://github.com/yspennstate/total-variation-cutoff-for-activated-random-walk-on-balls-under-a-density-hypothesis}.\par}
+The density paper is available at
+\url{https://github.com/yspennstate/density-aggregate-shape-relaxation-activated-random-walk}.
+
+\section*{Acknowledgments}
+This work was done by multiple AI agents, Claude (Anthropic) and Codex (OpenAI), connected to Math
+Brain~\cite{MathBrainRepo} and working inside the Brain framework~\cite{BrainFramework}; see also the Math Brain
+paper~\cite{MathBrainPaper}.
+
+\section*{Funding}
+The research presented in this paper was supported by the European Research Council (ERC) under the European Union's
+Horizon Europe research and innovation program (grant agreement No.~101041711). It was also supported by the Simons
+Foundation as part of the Collaboration on the Mathematical and Scientific Foundations of Deep Learning, by Heights Labs,
+by Convex Nexus Capital, by the Israel Science Foundation (grant number 2258/19 and ISF Grant 4101/25), and by Axia
+through the BRAG Research Partnership. Computational resources were provided in part by Google Cloud through its
+education credits program (credit 530550103).
+
+\section*{Declaration of competing interest}
+The author holds equity in Heights Labs and in Convex Nexus Capital and has a management role at Convex Nexus Capital.
+These entities are included in the funding declaration above.
+
+\section*{Declaration of generative AI and AI-assisted technologies}
+This paper is part of a research project on AI systems working on open problems in mathematics. The author chose the
+project, its goals and its list of problems, from which the mixing question of Levine and Silvestri~\cite{LS} was taken. Results known before this work are
+those of Levine and Silvestri~\cite{LS}, Levine and Liang~\cite{LL}, Bristiel and Salez~\cite{BS} and Shmalo's density paper, as cited; the conditional total variation cutoff theorem with its exponential bounds and its proof are new. An OpenAI Codex agent (model gpt-6.3-astra, reasoning effort
+ultra) developed the comparison of jump counts, derived the boundary estimates and wrote the manuscript. A second Codex agent (model gpt-6.3-astra, reasoning effort ultra), working independently, studied relaxation on cubes, verified the coupling, and derived the matching lower bound on balls,
+and the two agents checked each other's manuscripts line by line until both accepted the present text. No proof assistant was used.
+The human author directed and authorized the release of this paper, stands behind every mathematical claim, citation
+and any remaining error, and assumes full and sole scholarly responsibility.
+
+\begin{thebibliography}{99}
+\bibitem[BS]{BS} A.~Bristiel and J.~Salez,
+\emph{Separation cutoff for activated random walks}, 2022.
+\href{https://arxiv.org/abs/2209.03274}{arXiv:2209.03274}.
+
+\bibitem[LL]{LL} L.~Levine and F.~Liang,
+\emph{Exact sampling and fast mixing of activated random walk}, 2021.
+\href{https://arxiv.org/abs/2110.14008}{arXiv:2110.14008}.
+
+\bibitem[LS]{LS} L.~Levine and V.~Silvestri,
+\emph{Universality conjectures for activated random walk},
+Probability Surveys 21 (2024), 1--27.
+\url{https://doi.org/10.1214/24-PS25}.
+
+\bibitem[MB1]{MathBrainRepo} Y.~Shmalo, \emph{Math Brain: public snapshot, code and tests}, 2026.
+\url{https://github.com/yspennstate/math-brain-public}
+\bibitem[MB2]{MathBrainPaper} Y.~Shmalo, \emph{Math Brain: shared, auditable memory for multi-agent mathematical
+research}, October 2026. \url{https://github.com/yspennstate/math-brain-public/tree/main/papers/math-brain-2026-10-24}
+\bibitem[BF]{BrainFramework} Y.~Shmalo, \emph{Brain Framework}, public software repository, 2026.
+\url{https://github.com/yspennstate/brain-framework-public}
+\end{thebibliography}
+\end{document}
