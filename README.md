@@ -8,4 +8,4 @@ Assume that the stationary mass fraction of symmetric activated random walk on w
 
 Paper: [total-variation-cutoff-for-activated-random-walk-on-balls-under-a-density-hypothesis.pdf](total-variation-cutoff-for-activated-random-walk-on-balls-under-a-density-hypothesis.pdf)
 
-DOI: [10.5281/zenodo.25154097](https://doi.org/10.5281/zenodo.25154097)
+DOI: [10.5281/zenodo.25163641](https://doi.org/10.5281/zenodo.25163641)
